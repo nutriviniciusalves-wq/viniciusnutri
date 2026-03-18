@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulário de Consultoria Nutricional</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #7a9e7e;
+    --sage-light: #a8c5ac;
+    --sage-pale: #e8f0e9;
+    --sage-dark: #4d7352;
+    --cream: #faf8f4;
+    --warm-white: #fff9f2;
+    --sand: #e8dfd0;
+    --sand-dark: #c4b49a;
+    --text-dark: #2d3a2e;
+    --text-mid: #4a5e4c;
+    --text-soft: #7a8c7c;
+    --accent: #c27b4a;
+    --accent-light: #e8c4a8;
+    --error: #c0392b;
+    --success: #2e7d52;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 24px rgba(77, 115, 82, 0.08);
+    --shadow-hover: 0 8px 32px rgba(77, 115, 82, 0.14);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 248, 244, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--sand);
+    padding: 10px 20px;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    margin-bottom: 6px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  .progress-track {
+    height: 6px;
+    background: var(--sand);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sage), var(--sage-dark));
+    border-radius: 99px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, var(--sage-dark) 0%, var(--sage) 60%, var(--sage-light) 100%);
+    padding: 56px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .header-leaf {
+    font-size: 2.8rem;
+    margin-bottom: 12px;
+    display: block;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.15));
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  }
+  .header p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.85);
+    max-width: 520px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* Main */
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 16px 60px;
+  }
+
+  /* Section cards */
+  .section-card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px 28px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(168, 197, 172, 0.2);
+    transition: box-shadow 0.25s ease;
+    animation: fadeUp 0.5s ease both;
+  }
+  .section-card:hover { box-shadow: var(--shadow-hover); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--sage-pale);
+  }
+  .section-num {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 2px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.3;
+  }
+  .section-subtitle {
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    margin-top: 3px;
+    font-weight: 400;
+  }
+
+  /* Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 560px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .section-card { padding: 22px 18px; }
+  }
+
+  /* Form fields */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .field:last-child { margin-bottom: 0; }
+  .field.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    letter-spacing: 0.01em;
+  }
+  label .req {
+    color: var(--accent);
+    margin-left: 2px;
+    font-size: 0.9em;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="email"],
+  input[type="time"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--sand);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    color: var(--text-dark);
+    background: var(--warm-white);
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(122, 158, 126, 0.14);
+    background: #fff;
+  }
+  input.error,
+  select.error,
+  textarea.error {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+  }
+  .error-msg {
+    font-size: 0.78rem;
+    color: var(--error);
+    margin-top: 2px;
+    display: none;
+  }
+  .error-msg.show { display: block; }
+
+  textarea { resize: vertical; min-height: 96px; }
+  textarea.lg { min-height: 140px; }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a9e7e' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  /* Range */
+  .range-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  input[type="range"] {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    background: var(--sand);
+    border-radius: 99px;
+    outline: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--sage-dark);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(77,115,82,0.25);
+    cursor: pointer;
+  }
+  input[type="range"]:focus {
+    box-shadow: none;
+  }
+  .range-val {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--sage-dark);
+    min-width: 28px;
+    text-align: center;
+  }
+
+  /* Radio & Checkbox groups */
+  .radio-group, .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .radio-group label, .checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border: 1.5px solid var(--sand);
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: 0.86rem;
+    font-weight: 400;
+    color: var(--text-mid);
+    transition: all 0.18s ease;
+    background: var(--warm-white);
+    user-select: none;
+  }
+  .radio-group label:hover, .checkbox-group label:hover {
+    border-color: var(--sage-light);
+    background: var(--sage-pale);
+  }
+  .radio-group input[type="radio"],
+  .checkbox-group input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    border: 1.5px solid var(--sand-dark);
+    border-radius: 50%;
+    background: #fff;
+    padding: 0;
+    cursor: pointer;
+    accent-color: var(--sage-dark);
+  }
+  .checkbox-group input[type="checkbox"] { border-radius: 4px; }
+
+  .radio-group input[type="radio"]:checked + span,
+  .checkbox-group input[type="checkbox"]:checked + span { font-weight: 500; color: var(--sage-dark); }
+
+  /* Consent */
+  .consent-card {
+    background: var(--sage-pale);
+    border: 1.5px solid var(--sage-light);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 24px;
+  }
+  .consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .consent-label input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    margin-top: 2px;
+    accent-color: var(--sage-dark);
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  .consent-text {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* Submit button */
+  .submit-wrap { text-align: center; margin-top: 8px; }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--sage-dark) 0%, #3d6642 100%);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 16px 52px;
+    border: none;
+    border-radius: 99px;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    box-shadow: 0 6px 24px rgba(77, 115, 82, 0.3);
+    transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(77, 115, 82, 0.38);
+    background: linear-gradient(135deg, #3d6642 0%, var(--sage-dark) 100%);
+  }
+  .btn-submit:active { transform: translateY(0); }
+  .btn-submit svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* Success */
+  #success-msg {
+    display: none;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-hover);
+    padding: 52px 32px;
+    text-align: center;
+    margin: 32px auto;
+    max-width: 500px;
+    border: 1px solid rgba(168, 197, 172, 0.3);
+  }
+  #success-msg .success-icon { font-size: 3.5rem; margin-bottom: 16px; display: block; }
+  #success-msg h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    color: var(--success);
+    margin-bottom: 10px;
+  }
+  #success-msg p {
+    color: var(--text-soft);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* Divider */
+  .refeicoes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 560px) { .refeicoes-grid { grid-template-columns: 1fr; } }
+
+  .field-hint {
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    margin-top: 3px;
+  }
+
+  /* Subtle animation delays */
+  .section-card:nth-child(1) { animation-delay: 0.05s; }
+  .section-card:nth-child(2) { animation-delay: 0.10s; }
+  .section-card:nth-child(3) { animation-delay: 0.15s; }
+  .section-card:nth-child(4) { animation-delay: 0.20s; }
+  .section-card:nth-child(5) { animation-delay: 0.25s; }
+  .section-card:nth-child(6) { animation-delay: 0.30s; }
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>Progresso do formulário</span>
+    <span id="progress-pct">0%</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+</div>
+
+<!-- Header -->
+<div class="header">
+  <span class="header-leaf">🌿</span>
+  <h1>Formulário de Consultoria Nutricional</h1>
+  <p>Preencha com atenção. Quanto mais detalhes você fornecer, mais personalizado será seu plano.</p>
+</div>
+
+<main>
+<div id="form-container">
+<form id="anamnese-form" action="https://formsubmit.co/nutriviniciusalves@gmail.com" method="POST" novalidate>
+
+  <!-- Hidden FormSubmit fields -->
+  <input type="hidden" name="_subject" value="Novo formulário de consultoria nutricional">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="">
+
+  <!-- 1. Identificação -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">Identificação e Contexto</div>
+        <div class="section-subtitle">Seus dados básicos para o acompanhamento</div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field full">
+        <label for="nome">Nome completo <span class="req">*</span></label>
+        <input type="text" id="nome" name="Nome completo" placeholder="Seu nome completo" required>
+        <span class="error-msg">Por favor, informe seu nome completo.</span>
+      </div>
+      <div class="field">
+        <label for="idade">Idade <span class="req">*</span></label>
+        <input type="number" id="idade" name="Idade" placeholder="Ex: 32" min="1" max="120" required>
+        <span class="error-msg">Informe sua idade.</span>
+      </div>
+      <div class="field">
+        <label for="altura">Altura (cm) <span class="req">*</span></label>
+        <input type="number" id="altura" name="Altura (cm)" placeholder="Ex: 168" min="50" max="250" required>
+        <span class="error-msg">Informe sua altura.</span>
+      </div>
+      <div class="field">
+        <label for="peso_atual">Peso atual (kg) <span class="req">*</span></label>
+        <input type="number" id="peso_atual" name="Peso atual (kg)" placeholder="Ex: 72,5" step="0.1" required>
+        <span class="error-msg">Informe seu peso atual.</span>
+      </div>
+      <div class="field">
+        <label for="peso_desejado">Peso desejado (kg)</label>
+        <input type="number" id="peso_desejado" name="Peso desejado (kg)" placeholder="Ex: 65" step="0.1">
+      </div>
+      <div class="field">
+        <label for="profissao">Profissão</label>
+        <input type="text" id="profissao" name="Profissão" placeholder="Sua profissão ou área de atuação">
+      </div>
+      <div class="field">
+        <label for="rotina_trabalho">Rotina de trabalho / Horários</label>
+        <input type="text" id="rotina_trabalho" name="Rotina de trabalho / Horários" placeholder="Ex: das 8h às 18h, home office">
+      </div>
+      <div class="field">
+        <label for="cidade">Cidade e Estado</label>
+        <input type="text" id="cidade" name="Cidade e Estado" placeholder="Ex: São Paulo, SP">
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Objetivo -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title">Objetivo Principal</div>
+        <div class="section-subtitle">O que você quer transformar com essa consultoria</div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="objetivo_principal">Qual seu principal objetivo hoje? <span class="req">*</span></label>
+      <textarea id="objetivo_principal" name="Objetivo principal" placeholder="Descreva com clareza o que você quer alcançar..." required></textarea>
+      <span class="error-msg">Descreva seu objetivo principal.</span>
+    </div>
+    <div class="field">
+      <label for="importancia_objetivo">Por que esse objetivo é importante para você agora?</label>
+      <textarea id="importancia_objetivo" name="Por que o objetivo é importante agora" placeholder="O que te motivou a buscar ajuda profissional nesse momento..."></textarea>
+    </div>
+    <div class="field">
+      <label for="mudanca_apos">O que vai mudar na sua vida quando você alcançar esse objetivo?</label>
+      <textarea id="mudanca_apos" name="Mudanças após alcançar o objetivo" placeholder="Como sua vida será diferente..."></textarea>
+    </div>
+    <div class="field">
+      <label for="comprometimento">De 0 a 10, o quanto você está comprometido(a) com esse processo?</label>
+      <div class="range-wrap">
+        <span style="font-size:0.8rem;color:var(--text-soft)">0</span>
+        <input type="range" id="comprometimento" name="Comprometimento (0-10)" min="0" max="10" value="7">
+        <span style="font-size:0.8rem;color:var(--text-soft)">10</span>
+        <span class="range-val" id="comprometimento-val">7</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Histórico -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div>
+        <div class="section-title">Histórico</div>
+        <div class="section-subtitle">Experiências anteriores com alimentação e saúde</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Já fez acompanhamento nutricional antes?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Acompanhamento nutricional anterior" value="Sim"><span>Sim</span></label>
+        <label><input type="radio" name="Acompanhamento nutricional anterior" value="Não"><span>Não</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label for="o_que_funcionou">Se sim, o que funcionou?</label>
+      <textarea id="o_que_funcionou" name="O que funcionou em tratamentos anteriores" placeholder="Estratégias, abordagens, mudanças que trouxeram resultado..."></textarea>
+    </div>
+    <div class="field">
+      <label for="o_que_nao_funcionou">O que não funcionou?</label>
+      <textarea id="o_que_nao_funcionou" name="O que não funcionou em tratamentos anteriores" placeholder="O que foi difícil ou não trouxe resultado..."></textarea>
+    </div>
+    <div class="field">
+      <label for="dietas_solo">Já tentou dietas sozinho(a)? Quais?</label>
+      <textarea id="dietas_solo" name="Dietas tentadas sozinho" placeholder="Low carb, jejum intermitente, detox, contagem de calorias..."></textarea>
+    </div>
+    <div class="field">
+      <label for="suplementos">Usa suplementos atualmente? Quais?</label>
+      <textarea id="suplementos" name="Suplementos em uso" placeholder="Whey, creatina, vitaminas, ômega-3, colágeno..."></textarea>
+    </div>
+    <div class="field">
+      <label for="medicamentos">Usa medicamentos atualmente? Quais?</label>
+      <textarea id="medicamentos" name="Medicamentos em uso" placeholder="Inclua dosagem se possível..."></textarea>
+    </div>
+  </div>
+
+  <!-- 4. Rotina alimentar -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div>
+        <div class="section-title">Rotina Alimentar Atual</div>
+        <div class="section-subtitle">Como é sua alimentação hoje, no dia a dia</div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="dia_normal">Descreva como é sua alimentação em um dia normal <span class="req">*</span></label>
+      <textarea id="dia_normal" name="Alimentação em um dia normal" class="lg" placeholder="Conte sobre seus hábitos alimentares de forma geral, incluindo horários, locais e qualidade das refeições..." required></textarea>
+      <span class="error-msg">Descreva sua alimentação em um dia normal.</span>
+    </div>
+    <div class="refeicoes-grid">
+      <div class="field">
+        <label for="cafe_manha">☀️ Café da manhã</label>
+        <input type="text" id="cafe_manha" name="Café da manhã" placeholder="O que costuma comer?">
+      </div>
+      <div class="field">
+        <label for="lanche_manha">🫖 Lanche da manhã</label>
+        <input type="text" id="lanche_manha" name="Lanche da manhã" placeholder="O que costuma comer?">
+      </div>
+      <div class="field">
+        <label for="almoco">🍽️ Almoço</label>
+        <input type="text" id="almoco" name="Almoço" placeholder="O que costuma comer?">
+      </div>
+      <div class="field">
+        <label for="lanche_tarde">🫐 Lanche da tarde</label>
+        <input type="text" id="lanche_tarde" name="Lanche da tarde" placeholder="O que costuma comer?">
+      </div>
+      <div class="field">
+        <label for="jantar">🌙 Jantar</label>
+        <input type="text" id="jantar" name="Jantar" placeholder="O que costuma comer?">
+      </div>
+      <div class="field">
+        <label for="ceia">🌛 Ceia</label>
+        <input type="text" id="ceia" name="Ceia" placeholder="O que costuma comer?">
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:8px">
+      <div class="field">
+        <label>Belisca entre as refeições?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="Belisca entre refeições" value="Sim"><span>Sim</span></label>
+          <label><input type="radio" name="Belisca entre refeições" value="Não"><span>Não</span></label>
+          <label><input type="radio" name="Belisca entre refeições" value="Às vezes"><span>Às vezes</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="n_refeicoes">Quantas refeições por dia costuma fazer?</label>
+        <input type="number" id="n_refeicoes" name="Número de refeições por dia" placeholder="Ex: 3" min="1" max="10">
+      </div>
+      <div class="field">
+        <label for="agua">Quantos litros de água bebe por dia?</label>
+        <input type="number" id="agua" name="Litros de água por dia" placeholder="Ex: 1,5" step="0.1" min="0">
+      </div>
+      <div class="field">
+        <label for="delivery">Quantas vezes por semana pede delivery?</label>
+        <input type="number" id="delivery" name="Pedidos de delivery por semana" placeholder="Ex: 2" min="0">
+      </div>
+      <div class="field full">
+        <label for="alcool">Consome bebida alcoólica? Com que frequência?</label>
+        <input type="text" id="alcool" name="Consumo de álcool" placeholder="Ex: finais de semana, 2x por mês, raramente, não consumo">
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Relação com comida -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div>
+        <div class="section-title">Relação com a Comida</div>
+        <div class="section-subtitle">Como você se sente em relação à alimentação</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Você sente dificuldade em controlar a alimentação?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Dificuldade em controlar alimentação" value="Sim"><span>Sim</span></label>
+        <label><input type="radio" name="Dificuldade em controlar alimentação" value="Não"><span>Não</span></label>
+        <label><input type="radio" name="Dificuldade em controlar alimentação" value="Às vezes"><span>Às vezes</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Tem episódios de compulsão alimentar?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Compulsão alimentar" value="Sim"><span>Sim</span></label>
+        <label><input type="radio" name="Compulsão alimentar" value="Não"><span>Não</span></label>
+        <label><input type="radio" name="Compulsão alimentar" value="Às vezes"><span>Às vezes</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Come mais por fome física ou por emoção?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Fome física ou emocional" value="Fome física"><span>Fome física</span></label>
+        <label><input type="radio" name="Fome física ou emocional" value="Fome emocional"><span>Fome emocional</span></label>
+        <label><input type="radio" name="Fome física ou emocional" value="Ambas igualmente"><span>Ambas igualmente</span></label>
+        <label><input type="radio" name="Fome física ou emocional" value="Não sei identificar"><span>Não sei identificar</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label for="perda_controle">Em quais momentos você mais perde o controle alimentar?</label>
+      <textarea id="perda_controle" name="Momentos de perda de controle alimentar" placeholder="Horários do dia, situações específicas, estados emocionais..."></textarea>
+    </div>
+    <div class="field">
+      <label>Quais situações mais ativam sua vontade de comer?</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="Gatilhos alimentares" value="Ansiedade"><span>Ansiedade</span></label>
+        <label><input type="checkbox" name="Gatilhos alimentares" value="Estresse"><span>Estresse</span></label>
+        <label><input type="checkbox" name="Gatilhos alimentares" value="Tristeza"><span>Tristeza</span></label>
+        <label><input type="checkbox" name="Gatilhos alimentares" value="Tédio"><span>Tédio</span></label>
+        <label><input type="checkbox" name="Gatilhos alimentares" value="Festas"><span>Festas</span></label>
+        <label><input type="checkbox" name="Gatilhos alimentares" value="Fim de semana"><span>Fim de semana</span></label>
+        <label><input type="checkbox" name="Gatilhos alimentares" value="Outro"><span>Outro</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Preferências -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div>
+        <div class="section-title">Preferências Alimentares</div>
+        <div class="section-subtitle">O que você gosta, não gosta e não pode comer</div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="alimentos_gosta">Alimentos que você gosta muito</label>
+      <textarea id="alimentos_gosta" name="Alimentos que gosta" placeholder="Liste seus alimentos e preparações favoritas..."></textarea>
+    </div>
+    <div class="field">
+      <label for="alimentos_nao_gosta">Alimentos que você não gosta</label>
+      <textarea id="alimentos_nao_gosta" name="Alimentos que não gosta" placeholder="O que você evita por não gostar do sabor ou textura..."></textarea>
+    </div>
+    <div class="field">
+      <label for="alimentos_zero">Alimentos que não consome de jeito nenhum</label>
+      <textarea id="alimentos_zero" name="Alimentos que não consome" placeholder="O que está completamente fora da sua alimentação..."></textarea>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="alergia">Possui alergia alimentar? Qual?</label>
+        <textarea id="alergia" name="Alergias alimentares" placeholder="Amendoim, frutos do mar, ovo, leite..."></textarea>
+      </div>
+      <div class="field">
+        <label for="intolerancia">Possui intolerância alimentar? Qual?</label>
+        <textarea id="intolerancia" name="Intolerâncias alimentares" placeholder="Lactose, glúten, frutose..."></textarea>
+      </div>
+    </div>
+    <div class="field">
+      <label>Tem alguma restrição alimentar?</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="Restrições alimentares" value="Vegetariano"><span>Vegetariano</span></label>
+        <label><input type="checkbox" name="Restrições alimentares" value="Vegano"><span>Vegano</span></label>
+        <label><input type="checkbox" name="Restrições alimentares" value="Sem lactose"><span>Sem lactose</span></label>
+        <label><input type="checkbox" name="Restrições alimentares" value="Sem glúten"><span>Sem glúten</span></label>
+        <label><input type="checkbox" name="Restrições alimentares" value="Outra"><span>Outra</span></label>
+        <label><input type="checkbox" name="Restrições alimentares" value="Nenhuma"><span>Nenhuma</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Prefere refeições simples ou elaboradas?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Preferência por refeições" value="Simples e rápidas"><span>Simples e rápidas</span></label>
+        <label><input type="radio" name="Preferência por refeições" value="Elaboradas e gourmet"><span>Elaboradas e gourmet</span></label>
+        <label><input type="radio" name="Preferência por refeições" value="Indiferente"><span>Indiferente</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Rotina e estilo de vida -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <div>
+        <div class="section-title">Rotina e Estilo de Vida</div>
+        <div class="section-subtitle">Atividade física e como é o seu dia a dia</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Pratica atividade física?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Pratica atividade física" value="Sim"><span>Sim</span></label>
+        <label><input type="radio" name="Pratica atividade física" value="Não"><span>Não</span></label>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="atividade_tipo">Qual atividade física pratica?</label>
+        <input type="text" id="atividade_tipo" name="Atividade física praticada" placeholder="Musculação, corrida, pilates, natação...">
+      </div>
+      <div class="field">
+        <label for="atividade_freq">Quantas vezes por semana?</label>
+        <input type="number" id="atividade_freq" name="Frequência de atividade física (vezes/semana)" placeholder="Ex: 3" min="0" max="14">
+      </div>
+      <div class="field">
+        <label for="atividade_duracao">Duração média por sessão</label>
+        <input type="text" id="atividade_duracao" name="Duração média da atividade física" placeholder="Ex: 60 minutos">
+      </div>
+      <div class="field">
+        <label for="trabalho_posicao">Trabalha sentado(a), em pé ou misto?</label>
+        <select id="trabalho_posicao" name="Posição no trabalho">
+          <option value="">Selecione...</option>
+          <option>Sentado(a) a maior parte do tempo</option>
+          <option>Em pé a maior parte do tempo</option>
+          <option>Misto (sentado e em pé)</option>
+          <option>Em movimento / campo</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="estresse">Como você classifica seu nível de estresse?</label>
+      <div class="range-wrap">
+        <span style="font-size:0.8rem;color:var(--text-soft)">0</span>
+        <input type="range" id="estresse" name="Nível de estresse (0-10)" min="0" max="10" value="5">
+        <span style="font-size:0.8rem;color:var(--text-soft)">10</span>
+        <span class="range-val" id="estresse-val">5</span>
+      </div>
+    </div>
+    <div class="field">
+      <label for="rotina_diaria">Como é sua rotina diária?</label>
+      <textarea id="rotina_diaria" name="Rotina diária" placeholder="Descreva seu dia desde que acorda até dormir: horários, compromissos, deslocamentos..."></textarea>
+    </div>
+  </div>
+
+  <!-- 8. Sono -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">8</div>
+      <div>
+        <div class="section-title">Sono</div>
+        <div class="section-subtitle">A qualidade do sono influencia diretamente nos resultados</div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="horas_sono">Quantas horas dorme por noite?</label>
+        <input type="number" id="horas_sono" name="Horas de sono por noite" placeholder="Ex: 7" min="1" max="24" step="0.5">
+      </div>
+      <div class="field">
+        <label for="qualidade_sono">Como classifica a qualidade do sono?</label>
+        <select id="qualidade_sono" name="Qualidade do sono">
+          <option value="">Selecione...</option>
+          <option>Ruim</option>
+          <option>Regular</option>
+          <option>Boa</option>
+          <option>Ótima</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="horario_dormir">Horário médio que dorme</label>
+        <input type="time" id="horario_dormir" name="Horário que dorme">
+      </div>
+      <div class="field">
+        <label for="horario_acorda">Horário médio que acorda</label>
+        <input type="time" id="horario_acorda" name="Horário que acorda">
+      </div>
+    </div>
+    <div class="field">
+      <label>Demora para pegar no sono?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Demora para dormir" value="Sim"><span>Sim</span></label>
+        <label><input type="radio" name="Demora para dormir" value="Não"><span>Não</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Acorda cansado(a)?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Acorda cansado" value="Sim"><span>Sim</span></label>
+        <label><input type="radio" name="Acorda cansado" value="Não"><span>Não</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Acorda durante a noite?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Acorda durante a noite" value="Sim"><span>Sim</span></label>
+        <label><input type="radio" name="Acorda durante a noite" value="Não"><span>Não</span></label>
+        <label><input type="radio" name="Acorda durante a noite" value="Às vezes"><span>Às vezes</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Intestino e saúde -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">9</div>
+      <div>
+        <div class="section-title">Intestino e Saúde</div>
+        <div class="section-subtitle">Informações importantes para a sua nutrição</div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="intestino">Seu intestino funciona com qual frequência?</label>
+      <select id="intestino" name="Funcionamento intestinal">
+        <option value="">Selecione...</option>
+        <option>Todos os dias</option>
+        <option>Dias alternados</option>
+        <option>Constipado (menos de 3x por semana)</option>
+        <option>Diarreia frequente</option>
+        <option>Irregular</option>
+      </select>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Sente inchaço abdominal?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="Inchaço abdominal" value="Sim"><span>Sim</span></label>
+          <label><input type="radio" name="Inchaço abdominal" value="Não"><span>Não</span></label>
+          <label><input type="radio" name="Inchaço abdominal" value="Às vezes"><span>Às vezes</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Tem gases com frequência?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="Gases frequentes" value="Sim"><span>Sim</span></label>
+          <label><input type="radio" name="Gases frequentes" value="Não"><span>Não</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Tem azia, refluxo ou má digestão?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Azia / Refluxo" value="Sim"><span>Sim</span></label>
+        <label><input type="radio" name="Azia / Refluxo" value="Não"><span>Não</span></label>
+        <label><input type="radio" name="Azia / Refluxo" value="Às vezes"><span>Às vezes</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label for="problemas_saude">Possui algum problema de saúde diagnosticado?</label>
+      <textarea id="problemas_saude" name="Problemas de saúde diagnosticados" placeholder="Diabetes, hipertensão, hipotireoidismo, SOP, colesterol alto..."></textarea>
+    </div>
+    <div class="field">
+      <label>Tem exames recentes?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Exames recentes" value="Sim, vou enviar"><span>Sim, vou enviar</span></label>
+        <label><input type="radio" name="Exames recentes" value="Sim, mas não tenho disponível"><span>Sim, mas não disponível</span></label>
+        <label><input type="radio" name="Exames recentes" value="Não"><span>Não</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label for="obs_saude">Observações importantes sobre sua saúde</label>
+      <textarea id="obs_saude" name="Observações sobre saúde" placeholder="Qualquer informação relevante sobre sua saúde que queira compartilhar..."></textarea>
+    </div>
+  </div>
+
+  <!-- 10. Dificuldades -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">10</div>
+      <div>
+        <div class="section-title">Dificuldades e Barreiras</div>
+        <div class="section-subtitle">Entendendo o que te impede de avançar</div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="maior_dificuldade">Qual sua maior dificuldade hoje com alimentação? <span class="req">*</span></label>
+      <textarea id="maior_dificuldade" name="Maior dificuldade com alimentação" placeholder="Seja honesto(a). Isso nos ajudará a criar uma estratégia real para você..." required></textarea>
+      <span class="error-msg">Descreva sua maior dificuldade.</span>
+    </div>
+    <div class="field">
+      <label for="impedimentos">O que mais te impede de ter resultados?</label>
+      <textarea id="impedimentos" name="O que impede resultados" placeholder="Tempo, motivação, ambiente, falta de conhecimento, rotina..."></textarea>
+    </div>
+    <div class="field">
+      <label for="horarios_dificeis">Em quais horários ou situações é mais difícil manter constância?</label>
+      <textarea id="horarios_dificeis" name="Horários e situações mais difíceis" placeholder="Finais de semana, viagens, à noite, no trabalho..."></textarea>
+    </div>
+    <div class="field">
+      <label for="o_que_mudar">O que você acredita que precisa mudar?</label>
+      <textarea id="o_que_mudar" name="O que precisa mudar" placeholder="Sua percepção sobre o que é necessário transformar..."></textarea>
+    </div>
+  </div>
+
+  <!-- 11. Disponibilidade -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">11</div>
+      <div>
+        <div class="section-title">Disponibilidade e Realidade</div>
+        <div class="section-subtitle">Para um plano que realmente cabe na sua vida</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Você costuma cozinhar?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Cozinha" value="Sim"><span>Sim</span></label>
+        <label><input type="radio" name="Cozinha" value="Não"><span>Não</span></label>
+        <label><input type="radio" name="Cozinha" value="Às vezes"><span>Às vezes</span></label>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="tempo_preparo">Quanto tempo tem para preparar refeições?</label>
+        <select id="tempo_preparo" name="Tempo para preparar refeições">
+          <option value="">Selecione...</option>
+          <option>Menos de 15 minutos</option>
+          <option>15 a 30 minutos</option>
+          <option>30 a 60 minutos</option>
+          <option>Mais de 1 hora</option>
+          <option>Depende do dia</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Come mais em casa ou fora?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="Come em casa ou fora" value="Em casa"><span>Em casa</span></label>
+          <label><input type="radio" name="Come em casa ou fora" value="Fora de casa"><span>Fora de casa</span></label>
+          <label><input type="radio" name="Come em casa ou fora" value="Misto"><span>Misto</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Tem acesso fácil a alimentos saudáveis?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="Acesso a alimentos saudáveis" value="Sim"><span>Sim</span></label>
+          <label><input type="radio" name="Acesso a alimentos saudáveis" value="Não"><span>Não</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Sua rotina permite planejamento alimentar?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="Rotina permite planejamento" value="Sim"><span>Sim</span></label>
+          <label><input type="radio" name="Rotina permite planejamento" value="Não"><span>Não</span></label>
+          <label><input type="radio" name="Rotina permite planejamento" value="Às vezes"><span>Às vezes</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="quem_compra">Quem compra e prepara a comida na sua casa?</label>
+      <input type="text" id="quem_compra" name="Quem compra e prepara a comida" placeholder="Você mesmo(a), cônjuge, familiar, empregado(a)...">
+    </div>
+  </div>
+
+  <!-- 12. Expectativas -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">12</div>
+      <div>
+        <div class="section-title">Expectativas</div>
+        <div class="section-subtitle">O que você espera desta consultoria</div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="expectativas">O que você espera desta consultoria? <span class="req">*</span></label>
+      <textarea id="expectativas" name="Expectativas da consultoria" placeholder="Orientação alimentar, emagrecimento, mais energia, melhorar saúde, criar hábitos, ganho de massa..." required></textarea>
+      <span class="error-msg">Descreva suas expectativas.</span>
+    </div>
+    <div class="field">
+      <label for="prazo_resultado">Em quanto tempo gostaria de perceber resultados?</label>
+      <select id="prazo_resultado" name="Prazo para perceber resultados">
+        <option value="">Selecione...</option>
+        <option>Em 2 a 4 semanas</option>
+        <option>Em 1 a 2 meses</option>
+        <option>Em 3 a 6 meses</option>
+        <option>Estou disposto(a) a ter paciência para resultados duradouros</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="essencial_plano">Existe algo que você considera essencial no seu plano alimentar?</label>
+      <textarea id="essencial_plano" name="Essencial no plano alimentar" placeholder="Algo que não abriria mão, refeições favoritas que quer manter, restrições práticas..."></textarea>
+    </div>
+  </div>
+
+  <!-- 13. Compromisso -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">13</div>
+      <div>
+        <div class="section-title">Compromisso Final</div>
+        <div class="section-subtitle">Sua declaração de comprometimento com a mudança</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Você está disposto(a) a seguir o plano mesmo nos dias difíceis?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Seguir plano nos dias difíceis" value="Sim"><span>Sim, estou disposto(a)</span></label>
+        <label><input type="radio" name="Seguir plano nos dias difíceis" value="Não tenho certeza"><span>Não tenho certeza</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Você entende que os resultados dependem da sua execução e constância?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Entende que resultados dependem de constância" value="Sim, entendo"><span>Sim, entendo</span></label>
+        <label><input type="radio" name="Entende que resultados dependem de constância" value="Ainda tenho dúvidas"><span>Ainda tenho dúvidas</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label for="obs_final">Deseja deixar mais alguma observação antes de enviar?</label>
+      <textarea id="obs_final" name="Observações finais" placeholder="Qualquer informação adicional que queira compartilhar com o nutricionista..."></textarea>
+    </div>
+  </div>
+
+  <!-- Consentimento -->
+  <div class="consent-card">
+    <label class="consent-label">
+      <input type="checkbox" id="consentimento" name="Consentimento" value="Declaro que as informações fornecidas são verdadeiras e completas" required>
+      <span class="consent-text">Declaro que as informações fornecidas são verdadeiras e completas.</span>
+    </label>
+    <span class="error-msg" id="consent-error" style="margin-top:8px;display:none;">Você precisa confirmar antes de enviar.</span>
+  </div>
+
+  <div class="submit-wrap">
+    <button type="submit" class="btn-submit">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+      Enviar formulário
+    </button>
+  </div>
+
+</form>
+</div>
+
+<!-- Mensagem de sucesso -->
+<div id="success-msg">
+  <span class="success-icon">🌿</span>
+  <h2>Formulário enviado com sucesso!</h2>
+  <p>Obrigado por compartilhar todas essas informações com tanta atenção e cuidado.<br><br>
+  Seu formulário já foi recebido e em breve entraremos em contato para dar início ao seu acompanhamento nutricional personalizado.<br><br>
+  <strong>Estamos animados para caminhar com você nessa jornada! 💚</strong></p>
+</div>
+</main>
+
+<script>
+  // Progress bar
+  function updateProgress() {
+    const allFields = document.querySelectorAll('input:not([type="hidden"]):not([type="range"]):not([type="radio"]):not([type="checkbox"]), select, textarea');
+    const radios = {};
+    document.querySelectorAll('input[type="radio"]').forEach(r => { radios[r.name] = radios[r.name] || false; if (r.checked) radios[r.name] = true; });
+    let filled = 0;
+    allFields.forEach(f => { if (f.value && f.value.trim() !== '') filled++; });
+    Object.values(radios).forEach(v => { if (v) filled++; });
+    const total = allFields.length + Object.keys(radios).length;
+    const pct = total > 0 ? Math.round((filled / total) * 100) : 0;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-pct').textContent = pct + '%';
+  }
+
+  document.getElementById('anamnese-form').addEventListener('input', updateProgress);
+  document.getElementById('anamnese-form').addEventListener('change', updateProgress);
+  updateProgress();
+
+  // Range display
+  ['comprometimento', 'estresse'].forEach(id => {
+    const el = document.getElementById(id);
+    const val = document.getElementById(id + '-val');
+    if (el && val) {
+      el.addEventListener('input', () => { val.textContent = el.value; });
+    }
+  });
+
+  // Form validation & submission
+  document.getElementById('anamnese-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    let valid = true;
+
+    // Required text/textarea/number
+    const required = this.querySelectorAll('[required]:not([type="checkbox"])');
+    required.forEach(field => {
+      const err = field.nextElementSibling;
+      if (!field.value || field.value.trim() === '') {
+        field.classList.add('error');
+        if (err && err.classList.contains('error-msg')) err.classList.add('show');
+        valid = false;
+      } else {
+        field.classList.remove('error');
+        if (err && err.classList.contains('error-msg')) err.classList.remove('show');
+      }
+    });
+
+    // Consent
+    const consent = document.getElementById('consentimento');
+    const consentErr = document.getElementById('consent-error');
+    if (!consent.checked) {
+      consentErr.style.display = 'block';
+      valid = false;
+    } else {
+      consentErr.style.display = 'none';
+    }
+
+    if (!valid) {
+      const firstErr = document.querySelector('.error, #consent-error[style*="block"]');
+      if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // Submit via fetch to avoid page redirect
+    const formData = new FormData(this);
+    const action = this.action;
+
+    fetch(action, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    }).then(res => {
+      document.getElementById('form-container').style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+      document.getElementById('success-msg').scrollIntoView({ behavior: 'smooth' });
+    }).catch(() => {
+      // Fallback: submit normally
+      this.submit();
+    });
+  });
+
+  // Live validation
+  document.querySelectorAll('[required]:not([type="checkbox"])').forEach(field => {
+    field.addEventListener('blur', function() {
+      const err = this.nextElementSibling;
+      if (!this.value || this.value.trim() === '') {
+        this.classList.add('error');
+        if (err && err.classList.contains('error-msg')) err.classList.add('show');
+      } else {
+        this.classList.remove('error');
+        if (err && err.classList.contains('error-msg')) err.classList.remove('show');
+      }
+    });
+  });
+</script>
+</body>
+</html>
