@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio 21 Dias - Jejum Intermitente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #7a9e7e;
+            --sage-light: #a8c5ac;
+            --sage-pale: #e8f0e9;
+            --sage-dark: #4d7352;
+            --cream: #faf8f4;
+            --warm-white: #fff9f2;
+            --sand: #e8dfd0;
+            --sand-dark: #c4b49a;
+            --text-dark: #2d3a2e;
+            --text-mid: #4a5e4c;
+            --text-soft: #7a8c7c;
+            --accent: #c27b4a;
+            --accent-light: #e8c4a8;
+            --success: #2e7d52;
+            --radius: 14px;
+            --shadow: 0 4px 24px rgba(77, 115, 82, 0.08);
+            --shadow-hover: 0 8px 32px rgba(77, 115, 82, 0.14);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(250, 248, 244, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--sand);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--sage-dark);
+        }
+
+        .navbar-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--sage);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--sage-dark);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--sage);
+            border: 2px solid var(--sage);
+        }
+
+        .btn-secondary:hover {
+            background: var(--sage-pale);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        /* Hidden screens */
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* Landing Screen */
+        .hero {
+            background: linear-gradient(135deg, var(--sage-dark) 0%, var(--sage) 60%, var(--sage-light) 100%);
+            color: white;
+            padding: 80px 24px;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+
+        .hero-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            opacity: 0.95;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .btn-hero-primary {
+            background: white;
+            color: var(--sage-dark);
+        }
+
+        .btn-hero-primary:hover {
+            background: var(--cream);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-hero-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-hero-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            padding: 80px 24px;
+            background: var(--warm-white);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            text-align: center;
+            margin-bottom: 16px;
+            color: var(--sage-dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-soft);
+            margin-bottom: 48px;
+            font-size: 1.05rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 32px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .benefit-card h3 {
+            color: var(--sage-dark);
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        .benefit-card p {
+            color: var(--text-soft);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Form Screen */
+        .form-container {
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 40px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .form-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--sage-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            color: var(--text-soft);
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--sand);
+            border-radius: var(--radius-sm);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+            background: var(--warm-white);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--sage);
+            background: white;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .form-actions button {
+            flex: 1;
+        }
+
+        /* Dashboard Screen */
+        .dashboard {
+            padding: 40px 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .dashboard-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--sage-dark);
+            margin-bottom: 12px;
+        }
+
+        .user-greeting {
+            font-size: 1rem;
+            color: var(--text-soft);
+            margin-bottom: 24px;
+        }
+
+        /* Progress Circle */
+        .progress-section {
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .progress-circle-container {
+            margin: 0 auto 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            width: 220px;
+            height: 220px;
+        }
+
+        .progress-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(var(--sage) 0deg, var(--sage) calc(var(--progress) * 3.6deg), var(--sand) calc(var(--progress) * 3.6deg));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-circle::before {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .progress-circle-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .progress-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--sage-dark);
+            font-weight: 700;
+        }
+
+        .progress-label {
+            color: var(--text-soft);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .progress-text {
+            color: var(--text-dark);
+            font-size: 1rem;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        /* Day Tracker */
+        .days-container {
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .days-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--sage-dark);
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+            gap: 12px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .day-box {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--sand);
+            border-radius: var(--radius-sm);
+            background: var(--warm-white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: var(--text-soft);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .day-box:hover {
+            border-color: var(--sage);
+            color: var(--sage);
+        }
+
+        .day-box.completed {
+            background: var(--sage);
+            color: white;
+            border-color: var(--sage-dark);
+            box-shadow: 0 4px 12px rgba(122, 158, 126, 0.3);
+        }
+
+        .day-box.completed::before {
+            content: '✓';
+            position: absolute;
+            font-size: 1.5rem;
+        }
+
+        /* Daily Tip */
+        .daily-tip {
+            background: linear-gradient(135deg, var(--sage-pale) 0%, rgba(168, 197, 172, 0.3) 100%);
+            padding: 32px;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--sage);
+            margin-bottom: 40px;
+        }
+
+        .daily-tip h3 {
+            color: var(--sage-dark);
+            margin-bottom: 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+        }
+
+        .daily-tip p {
+            color: var(--text-mid);
+            line-height: 1.8;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--sage-dark);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--text-soft);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Actions */
+        .dashboard-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .dashboard-actions button {
+            padding: 12px 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 20px;
+                min-height: 500px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .form-container {
+                margin: 40px 20px;
+                padding: 24px;
+            }
+
+            .dashboard {
+                padding: 20px 16px;
+            }
+
+            .progress-section,
+            .days-container {
+                padding: 24px;
+            }
+
+            .days-grid {
+                grid-template-columns: repeat(7, 1fr);
+            }
+
+            .navbar {
+                padding: 12px 16px;
+            }
+
+            .navbar-brand {
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+
+            .hero-actions {
+                gap: 12px;
+            }
+
+            .btn-hero {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Success message */
+        .success-message {
+            background: rgba(46, 125, 82, 0.1);
+            color: var(--success);
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .radius-sm {
+            --radius-sm: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-brand">🌿 Desafio 21 Dias</div>
+        <div class="navbar-actions">
+            <button class="btn btn-secondary btn-small" id="menuHome" style="display:none;">Início</button>
+            <button class="btn btn-secondary btn-small" id="menuLogout" style="display:none;">Sair</button>
+        </div>
+    </nav>
+
+    <!-- Landing Screen -->
+    <div id="landingScreen" class="screen active">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-icon">⏰</span>
+                <h1>Desafio 21 Dias de Jejum Intermitente</h1>
+                <p>Transforme sua saúde em apenas 3 semanas. Acompanhe seu progresso dia a dia e alcance seus objetivos de bem-estar.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-hero btn-hero-primary" onclick="goToForm()">Começar Agora</button>
+                    <button class="btn btn-hero btn-hero-secondary" onclick="scrollToBenefits()">Saiba Mais</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="benefits-section" id="benefitsSection">
+            <h2 class="section-title">Por que fazer o desafio?</h2>
+            <p class="section-subtitle">Descubra os benefícios comprovados do jejum intermitente</p>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <span class="benefit-icon">⚡</span>
+                    <h3>Mais Energia</h3>
+                    <p>Aumente seus níveis de energia e disposição durante o dia com o jejum intermitente.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <span class="benefit-icon">🧠</span>
+                    <h3>Clareza Mental</h3>
+                    <p>Melhore o foco, a concentração e a saúde cognitiva de forma natural.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <span class="benefit-icon">⚖️</span>
+                    <h3>Controle de Peso</h3>
+                    <p>Acelere o metabolismo e alcance seus objetivos de peso de forma saudável.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <span class="benefit-icon">🫀</span>
+                    <h3>Saúde Cardiovascular</h3>
+                    <p>Melhore seus marcadores de saúde e reduza inflamações no corpo.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <span class="benefit-icon">😴</span>
+                    <h3>Melhor Sono</h3>
+                    <p>Durma melhor e acorde mais revigorado com noites restauradoras.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <span class="benefit-icon">🎯</span>
+                    <h3>Autodisciplina</h3>
+                    <p>Desenvolva disciplina e confiança em si mesmo ao atingir seus objetivos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section style="background: var(--warm-white); padding: 60px 24px; text-align: center;">
+            <h2 class="section-title">Pronto para começar?</h2>
+            <p class="section-subtitle">Inscreva-se agora e comece sua jornada de transformação</p>
+            <button class="btn btn-primary" style="padding: 14px 32px; font-size: 1rem;" onclick="goToForm()">Inscreva-se Gratuitamente</button>
+        </section>
+    </div>
+
+    <!-- Form Screen -->
+    <div id="formScreen" class="screen">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Vamos Começar!</h2>
+                <p>Complete seus dados para iniciar o desafio</p>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                ✓ Formulário enviado com sucesso! Redirecionando...
+            </div>
+
+            <form id="challengeForm" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label for="fullName">Nome Completo *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Telefone/WhatsApp</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+
+                <div class="form-group">
+                    <label for="goal">Qual é seu principal objetivo? *</label>
+                    <input type="text" id="goal" name="goal" placeholder="Ex: Perder peso, melhorar saúde, aumentar energia" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Já fez jejum intermitente antes?</label>
+                    <input type="text" id="experience" name="experience" placeholder="Sim/Não e sua experiência">
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Observações ou dúvidas</label>
+                    <textarea id="notes" name="notes" placeholder="Compartilhe qualquer informação importante..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="goToLanding()">Voltar</button>
+                    <button type="submit" class="btn btn-primary">Começar Desafio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboardScreen" class="screen">
+        <div class="dashboard">
+            <div class="dashboard-header">
+                <h2>Seu Desafio de 21 Dias</h2>
+                <div class="user-greeting" id="userGreeting"></div>
+            </div>
+
+            <div class="success-message" id="dayMarkedSuccess">
+                ✓ Dia marcado como completo!
+            </div>
+
+            <!-- Progress Circle -->
+            <div class="progress-section">
+                <div class="progress-circle-container">
+                    <div class="progress-circle">
+                        <div class="progress-circle-content">
+                            <div class="progress-number" id="progressNumber">0</div>
+                            <div class="progress-label">de 21</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="progress-text" id="progressText">Comece marcando os dias completos abaixo</p>
+            </div>
+
+            <!-- Daily Tip -->
+            <div class="daily-tip">
+                <h3>💡 Dica do Dia</h3>
+                <p id="dailyTip">Comece com uma janela de 12 horas de jejum. Aumentar gradualmente ajuda seu corpo a se adaptar melhor.</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="daysCompleted">0</div>
+                    <div class="stat-label">Dias Completos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="streakNumber">0</div>
+                    <div class="stat-label">Sequência Atual</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="daysRemaining">21</div>
+                    <div class="stat-label">Dias Restantes</div>
+                </div>
+            </div>
+
+            <!-- Days Tracker -->
+            <div class="days-container">
+                <h3 class="days-title">Seus Dias</h3>
+                <div class="days-grid" id="daysGrid"></div>
+                <p style="text-align: center; color: var(--text-soft); margin-top: 24px; font-size: 0.9rem;">
+                    Clique em cada dia para marcar como completo
+                </p>
+            </div>
+
+            <!-- Actions -->
+            <div class="dashboard-actions">
+                <button class="btn btn-secondary" onclick="resetChallenge()">Reiniciar Desafio</button>
+                <button class="btn btn-primary" onclick="logout()">Sair</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dailyTips = [
+            "Comece com uma janela de 12 horas de jejum. Aumentar gradualmente ajuda seu corpo a se adaptar melhor.",
+            "Beba água durante o jejum para se manter hidratado. Chá e café sem açúcar também são permitidos.",
+            "Evite pensamentos sobre comida durante o jejum. Mantenha-se ocupado com atividades que gosta.",
+            "Na primeira semana, o corpo pode sentir fome. Isso é normal e passa rapidamente.",
+            "Coma alimentos nutritivos durante a janela de alimentação. Qualidade importa mais que quantidade.",
+            "Jejum intermitente funciona melhor com sono adequado. Durma 7-8 horas por noite.",
+            "Exercite-se regularmente, mas comece com intensidade moderada enquanto se adapta.",
+            "Paciência é essencial. Resultados reais levam tempo. Confie no processo.",
+            "Mantenha um diário para acompanhar como você se sente e progride ao longo dos dias.",
+            "Ajuste seus horários de jejum conforme necessário. Flexibilidade ajuda a manter a consistência.",
+            "Não compare seu progresso com o de outros. Seu corpo é único.",
+            "Celebre cada dia completo. Pequenas vitórias levam a grandes resultados.",
+            "Se sentir tonturas, interrompa imediatamente e procure um profissional de saúde.",
+            "O jejum intermitente não é sobre restrição, é sobre liberdade e auto-controle.",
+            "Estudos mostram que os benefícios aparecem após 2-3 semanas. Paciência!",
+            "Crie um ritual de quebra de jejum. Comece com alimentos leves e facilmente digeríveis.",
+            "Beba bastante água. Hidratação é fundamental para o sucesso do desafio.",
+            "Meditar durante o jejum ajuda a aceitar a fome e fortalecer a mente.",
+            "Seu corpo é sábio. Ouça-o e ajuste conforme necessário.",
+            "Ao completar os 21 dias, você terá desenvolvido um hábito saudável para toda a vida.",
+            "Compartilhe sua jornada com amigos. Comunidade e apoio aumentam o sucesso.",
+            "Lembre-se: você já começou o mais difícil. Agora é só continuar."
+        ];
+
+        class ChallengeApp {
+            constructor() {
+                this.userData = this.loadUserData();
+                this.challengeData = this.loadChallengeData();
+            }
+
+            loadUserData() {
+                return JSON.parse(localStorage.getItem('challengeUser')) || null;
+            }
+
+            loadChallengeData() {
+                return JSON.parse(localStorage.getItem('challengeData')) || {
+                    startDate: null,
+                    completedDays: []
+                };
+            }
+
+            saveUserData() {
+                localStorage.setItem('challengeUser', JSON.stringify(this.userData));
+            }
+
+            saveChallengeData() {
+                localStorage.setItem('challengeData', JSON.stringify(this.challengeData));
+            }
+
+            startChallenge(formData) {
+                this.userData = {
+                    ...formData,
+                    startDate: new Date().toISOString()
+                };
+                this.challengeData = {
+                    startDate: this.userData.startDate,
+                    completedDays: []
+                };
+                this.saveUserData();
+                this.saveChallengeData();
+            }
+
+            toggleDay(dayNumber) {
+                const index = this.challengeData.completedDays.indexOf(dayNumber);
+                if (index > -1) {
+                    this.challengeData.completedDays.splice(index, 1);
+                } else {
+                    this.challengeData.completedDays.push(dayNumber);
+                }
+                this.challengeData.completedDays.sort((a, b) => a - b);
+                this.saveChallengeData();
+            }
+
+            getDaysCompleted() {
+                return this.challengeData.completedDays.length;
+            }
+
+            getStreak() {
+                if (this.challengeData.completedDays.length === 0) return 0;
+                let streak = 1;
+                for (let i = 1; i < this.challengeData.completedDays.length; i++) {
+                    if (this.challengeData.completedDays[i] === this.challengeData.completedDays[i - 1] + 1) {
+                        streak++;
+                    } else {
+                        break;
+                    }
+                }
+                return streak;
+            }
+
+            isDayCompleted(dayNumber) {
+                return this.challengeData.completedDays.includes(dayNumber);
+            }
+
+            reset() {
+                this.userData = null;
+                this.challengeData = { startDate: null, completedDays: [] };
+                localStorage.removeItem('challengeUser');
+                localStorage.removeItem('challengeData');
+            }
+        }
+
+        const app = new ChallengeApp();
+
+        // Navigation
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function goToLanding() {
+            showScreen('landingScreen');
+            updateNavbar();
+        }
+
+        function goToForm() {
+            showScreen('formScreen');
+            updateNavbar();
+        }
+
+        function goToDashboard() {
+            showScreen('dashboardScreen');
+            updateDashboard();
+            updateNavbar();
+        }
+
+        function updateNavbar() {
+            const isLoggedIn = !!app.userData;
+            document.getElementById('menuHome').style.display = isLoggedIn ? 'inline-block' : 'none';
+            document.getElementById('menuLogout').style.display = isLoggedIn ? 'inline-block' : 'none';
+        }
+
+        document.getElementById('menuHome').addEventListener('click', goToDashboard);
+        document.getElementById('menuLogout').addEventListener('click', logout);
+
+        function scrollToBenefits() {
+            document.getElementById('benefitsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Form handling
+        function submitForm(event) {
+            event.preventDefault();
+
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                goal: document.getElementById('goal').value,
+                experience: document.getElementById('experience').value,
+                notes: document.getElementById('notes').value
+            };
+
+            app.startChallenge(formData);
+
+            document.getElementById('successMessage').classList.add('show');
+            setTimeout(() => {
+                goToDashboard();
+            }, 1500);
+        }
+
+        // Dashboard
+        function updateDashboard() {
+            const daysCompleted = app.getDaysCompleted();
+            const daysRemaining = 21 - daysCompleted;
+            const streak = app.getStreak();
+
+            document.getElementById('userGreeting').textContent = `Bem-vindo(a), ${app.userData.fullName}!`;
+            document.getElementById('progressNumber').textContent = daysCompleted;
+            document.getElementById('daysCompleted').textContent = daysCompleted;
+            document.getElementById('streakNumber').textContent = streak;
+            document.getElementById('daysRemaining').textContent = daysRemaining;
+
+            if (daysCompleted === 0) {
+                document.getElementById('progressText').textContent = 'Comece marcando os dias completos abaixo';
+            } else if (daysCompleted < 21) {
+                document.getElementById('progressText').textContent = `Você completou ${daysCompleted} dia${daysCompleted !== 1 ? 's' : ''}! Continue firme!`;
+            } else {
+                document.getElementById('progressText').textContent = '🎉 Parabéns! Você completou o desafio!';
+            }
+
+            document.querySelector('div[style*="--progress"]')?.style.setProperty('--progress', daysCompleted);
+
+            // Update daily tip
+            const tipIndex = daysCompleted % dailyTips.length;
+            document.getElementById('dailyTip').textContent = dailyTips[tipIndex];
+
+            // Render days grid
+            const daysGrid = document.getElementById('daysGrid');
+            daysGrid.innerHTML = '';
+            for (let i = 1; i <= 21; i++) {
+                const dayBox = document.createElement('div');
+                dayBox.className = `day-box ${app.isDayCompleted(i) ? 'completed' : ''}`;
+                dayBox.textContent = i;
+                dayBox.onclick = () => toggleDay(i);
+                daysGrid.appendChild(dayBox);
+            }
+        }
+
+        function toggleDay(dayNumber) {
+            app.toggleDay(dayNumber);
+            updateDashboard();
+            document.getElementById('dayMarkedSuccess').classList.add('show');
+            setTimeout(() => {
+                document.getElementById('dayMarkedSuccess').classList.remove('show');
+            }, 2000);
+        }
+
+        function resetChallenge() {
+            if (confirm('Tem certeza que deseja reiniciar o desafio? Seus dias completados serão perdidos.')) {
+                app.challengeData.completedDays = [];
+                app.saveChallengeData();
+                updateDashboard();
+            }
+        }
+
+        function logout() {
+            if (confirm('Deseja sair? Seus dados serão mantidos.')) {
+                app.reset();
+                goToLanding();
+            }
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            if (app.userData) {
+                goToDashboard();
+            } else {
+                goToLanding();
+            }
+        });
+    </script>
+</body>
+</html>
